@@ -3,17 +3,19 @@
 @using Microsoft.Extensions.Options
 @inject IOptions<RequestLocalizationOptions> LocalizationOptions
 @inject IViewLocalizer localizer
-<li class="nav-item dropdown" data-component="localization">
-    <a class="dropdown-toggle btn" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-        <img src="@localizer[Thread.CurrentThread.CurrentUICulture.ToString()]" data-role="flag" />
-    </a>
-    <div class="dropdown-menu dropdown-menu-end">
-        @if (LocalizationOptions.Value.SupportedCultures!= null)
-        @foreach (var el in LocalizationOptions.Value.SupportedCultures)
-        {
-            <a class="dropdown-item btn" data-culture-value="@el.ToString()">
-                <img class="me-3" src="@localizer[el.ToString()]" />@localizer[el.ToString() + "language"].Value
-            </a>
-        }
-    </div>
-</li>
+<ul class="navbar-nav">
+    <li class="nav-item dropdown" data-component="localization">
+        <a class="dropdown-toggle btn" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <img src="@localizer[Thread.CurrentThread.CurrentUICulture.ToString()]" data-role="flag" />
+        </a>
+        <div class="dropdown-menu dropdown-menu-end">
+            @if (LocalizationOptions.Value.SupportedCultures != null)
+                @foreach (var el in LocalizationOptions.Value.SupportedCultures)
+                {
+                    <a class="dropdown-item btn" data-culture-value="@el.ToString()">
+                        <img class="me-3" src="@localizer[el.ToString()]" />@localizer[el.ToString() + "language"].Value
+                    </a>
+                }
+        </div>
+    </li>
+</ul>
