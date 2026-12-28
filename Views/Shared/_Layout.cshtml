@@ -20,10 +20,12 @@
                     <span class="navbar-toggler-icon"></span>
                 </button>
                 <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <div class="navbar-nav flex-grow-1">
+                    <div class="navbar-nav">
                         @await RenderSectionAsync("navbarLeft", required: false)
                     </div>
-                    @await RenderSectionAsync("navbarRight", required: false)
+                    <div class="navbar-nav">
+                        @await RenderSectionAsync("navbarRight", required: false)
+                    </div>
                 </div>
             </div>
         </nav>
