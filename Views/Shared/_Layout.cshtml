@@ -24,9 +24,7 @@
                     <ul class="navbar-nav flex-grow-1">
                         @await RenderSectionAsync("navbarLeft", required: false)
                     </ul>
-                    <ul class="navbar-nav">
-                        @await RenderSectionAsync("navbarRight", required: false)
-                    </ul>
+                    @await RenderSectionAsync("navbarRight", required: false)
                 </div>
             </div>
         </nav>
